@@ -37,6 +37,8 @@ const USAGE = `total_recall <command> [options]
            [--unclear] [--replaces ID | --conflicts-with ID]     (record one owner decision, in session)
   decisions [--today | --since D] [--pending] [--client c]        (the block a handoff collects)
   unlink   <id>                  (undo a recorded "replaces" or "conflict"; nothing else changes)
+  miss     ingest <codex-report.md> --scope "<area>" [--json]   (store each Codex finding as a typed miss)
+  misses   [--scope "<area>"] [--top N] [--since D] [--json]   (recurring miss types, newest example of each)
   embed    [--kind all|k,k]      (vectors for the meaning lane of search; needs Ollama)
   link     [--dry]               (redraw the supersession links between statements)
   strike   <id> --reason "..." | <id> --undo    (the owner says a distilled statement is wrong)
@@ -68,6 +70,8 @@ async function main() {
     decide: () => require('../lib/decide').command(args),
     decisions: () => require('../lib/decide').command(args),
     unlink: () => require('../lib/decide').command(args),
+    miss: () => require('../lib/miss').command(args),
+    misses: () => require('../lib/miss').command(args),
     embed: () => require('../lib/embed').command(args),
     link: () => require('../lib/link').command(args),
     strike: () => require('../lib/strike').command(args),

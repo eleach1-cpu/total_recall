@@ -144,7 +144,7 @@ test('mcp: initialize, list, a search that opens the gate, a bad date refused, a
   assert.equal(init.result.protocolVersion, '2025-03-26');
   assert.deepEqual(init.result.capabilities, { tools: {} });
   assert.equal(await mcp.handle({ jsonrpc: '2.0', method: 'notifications/initialized' }, ctx), null, 'a notification is never answered');
-  assert.deepEqual((await rpc('tools/list')).result.tools.map((t) => t.name), ['recall_recall', 'recall_search', 'recall_decide', 'recall_brief', 'recall_read', 'recall_inventory']);
+  assert.deepEqual((await rpc('tools/list')).result.tools.map((t) => t.name), ['recall_recall', 'recall_search', 'recall_decide', 'recall_brief', 'recall_read', 'recall_inventory', 'recall_misses']);
   assert.equal(gate.isOpen('demo', 'sid-mcp'), false);
   const hit = await rpc('tools/call', { name: 'recall_search', arguments: { query: 'logo' } });
   assert.equal(hit.result.isError, false);

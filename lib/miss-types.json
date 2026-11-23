@@ -1,0 +1,153 @@
+{
+  "_comment": "Codex finding text -> miss type. Patterns are case-insensitive regular expressions. A hit in the finding's bold title counts 2, a hit in the rest counts 1; the highest score wins, a tie goes to the type listed first, no hit is 'other'. Seeded 2026-11-23 from the nine FIXES 00 Codex reports (42 findings); guard-bypass added from the FIXES 01 Codex pass 1 report; environment-variant from pass 2. Grow it when an ingest prints an 'other'.",
+  "types": [
+    {
+      "type": "dry-run-writes",
+      "patterns": [
+        "dry[- ]run[a-z` ]*(?:writ|delet|rewrit|insert|recreat)",
+        "dry[- ]run`? (?:can|performs?)",
+        "preview[a-z ]*(?:writ|delet|insert)",
+        "live write",
+        "unintended writes?",
+        "nothing (?:was )?written"
+      ]
+    },
+    {
+      "type": "destructive-write",
+      "patterns": [
+        "\\berase",
+        "can delete",
+        "delet[a-z]* [a-z ]*(?:AI answer|code lock|correction)",
+        "AI answer",
+        "prior corrections",
+        "overwrit",
+        "deletes? (?:later|other|every|unrelated)"
+      ]
+    },
+    {
+      "type": "flag-combination",
+      "patterns": [
+        "empty `?--",
+        "empty [a-z ]*argument",
+        "`--[a-z-]+=`",
+        "mutually exclusive",
+        "\\bCLI\\b",
+        "unvalidated (?:flag|option|argument)"
+      ]
+    },
+    {
+      "type": "partial-failure",
+      "patterns": [
+        "partial",
+        "roll ?back",
+        "commits? before",
+        "\\bcrash",
+        "mid-?way",
+        "only rollback",
+        "simulated [a-z ]*failure",
+        "leaves? stale",
+        "unfillable gap",
+        "advance[a-z ]* past",
+        "skip future"
+      ]
+    },
+    {
+      "type": "identity-drift",
+      "patterns": [
+        "identit",
+        "gapfill and (?:the )?(?:weekly )?(?:builder|rebuild)",
+        "append and rebuild",
+        "rebuild (?:changes|produces)",
+        "different (?:code-lock )?hash",
+        "same key",
+        "identity text",
+        "rejects matching",
+        "collision",
+        "omits the project",
+        "globally unique hash",
+        "casing",
+        "case spellings"
+      ]
+    },
+    {
+      "type": "lock-or-performance",
+      "patterns": [
+        "writer lock",
+        "holds? the [a-z ]*lock",
+        "full scan",
+        "expensive",
+        "\\d+-second",
+        "\\bslow"
+      ]
+    },
+    {
+      "type": "rare-input-shape",
+      "patterns": [
+        "\\bdrops?\\b",
+        "still missing",
+        "\\blos(?:e|es|ing)\\b",
+        "\\bmerges?\\b",
+        "double-counts?",
+        "count[a-z]* [a-z ]*twice",
+        "becomes? (?:two|three)",
+        "\\breferr",
+        "opener",
+        "uncounted",
+        "suppress",
+        "become separate",
+        "corrupts?",
+        "inflate",
+        "\\bskips\\b",
+        "empty decision",
+        "disappear",
+        "zero findings",
+        "silently drop"
+      ]
+    },
+    {
+      "type": "scope-boundary",
+      "patterns": [
+        "boundary",
+        "outside the (?:original|approved)",
+        "exceeds? the plan",
+        "beyond the (?:approved )?scope"
+      ]
+    },
+    {
+      "type": "unverified-claim",
+      "patterns": [
+        "handback (?:says|claims|states)",
+        "not supported by",
+        "misrepresent",
+        "do not establish",
+        "claim[a-z]* [a-z ]*(?:false|untrue|unsupported)"
+      ]
+    },
+    {
+      "type": "guard-bypass",
+      "patterns": [
+        "bypass",
+        "skips? the [a-z ]*(?:gate|guard|check)",
+        "substitute",
+        "pass(?:es)? as",
+        "exempts?",
+        "permits? a commit",
+        "accepts? (?:a|an) (?:empty|substitute)",
+        "without the evidence",
+        "can earn",
+        "commit token"
+      ]
+    },
+    {
+      "type": "environment-variant",
+      "patterns": [
+        "worktree",
+        "\\blinked\\b",
+        "installed (?:hook|location|copy)",
+        "another checkout",
+        "older (?:copy|checkout|worktree)",
+        "lacks? `?scripts/"
+      ]
+    }
+  ]
+}
