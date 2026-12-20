@@ -17,7 +17,7 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const { isWriteCommand } = require('../lib/gate');
 
-const ROOT = 'C:/Users/eleac/RateMyVSO_Platform';
+const ROOT = 'C:/Users/example/my-project';
 
 const WRITES = [
   // git, by mutating subcommand. Only `commit` was caught before.
@@ -57,12 +57,12 @@ test('read-only work stays open, or the gate becomes something to route around',
 test('a recall invocation never gates itself, even when its query text says "git commit"', () => {
   // The exemption that existed before and must survive the widening: query arguments are DATA.
   assert.strictEqual(
-    isWriteCommand('node C:/Users/eleac/total_recall/bin/total_recall.js search "git commit rm -rf"', ROOT),
+    isWriteCommand('node C:/Users/example/total_recall/bin/total_recall.js search "git commit rm -rf"', ROOT),
     false,
   );
   // ...but a recall command that redirects its output into the project is still a write.
   assert.strictEqual(
-    isWriteCommand('node C:/Users/eleac/total_recall/bin/total_recall.js search "x" > notes.md', ROOT),
+    isWriteCommand('node C:/Users/example/total_recall/bin/total_recall.js search "x" > notes.md', ROOT),
     true,
   );
 });
